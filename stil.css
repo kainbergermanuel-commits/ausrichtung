@@ -334,3 +334,36 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .ideen-kachel { transition: transform .18s; contain: layout paint; }
 .ideen-kachel:hover { box-shadow: var(--schatten); }
 .ideen-raster { contain: layout; }
+
+/* ---------- Autoren, Neu, Filterzeilen ---------- */
+.werkzeug { flex-direction: column; align-items: stretch; }
+.suche { flex: none; max-width: 520px; width: 100%; }
+.filter-zeile { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: start; }
+.filter-name { font-size: 14px; font-weight: 600; color: var(--text-2); padding-top: 8px; }
+.filter button[hidden], .ideen-kachel[hidden] { display: none; }
+.filter button small { font-size: 12px; opacity: .8; margin-left: 2px; }
+.treffer { margin: 18px 0 0; font-size: 15px; color: var(--leise); }
+.meta-klein a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.neu-tag h2, .neu-start h2 { font-size: 24px; margin: 0; }
+.neu-tag { margin: 8px 0 36px; }
+.neu-tag h2 small { font-size: 15px; font-weight: 500; color: var(--leise); margin-left: 8px; }
+.neu-start { margin: 40px 0; }
+.neu-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
+.neu-kopf a { font-weight: 600; color: var(--kontrast-text); }
+.autoren { max-width: 860px; margin: 0 auto; }
+.autor { scroll-margin-top: 96px; }
+.autor-rolle { margin: 0 0 4px; font-size: 15px; color: var(--leise); }
+.autor h2 { margin-top: 0; }
+.text .autor-frage { font-size: 20px; line-height: 1.45; font-weight: 600; color: var(--kontrast-text); }
+.text .haltungen, .text .wirksam { list-style: none; padding: 0; margin: 10px 0 20px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.text .wirksam { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.haltungen li { margin: 0; padding-left: 14px; border-left: 3px solid var(--kontrast); }
+.haltungen strong, .haltungen span { display: block; }
+.wirksam li { margin: 0; }
+.wirksam a { display: block; height: 100%; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.75); border: 1px solid #fff; color: var(--text); text-decoration: none; }
+.wirksam a:hover strong { color: var(--kontrast-text); }
+.wirksam a:focus-visible, .neu-kopf a:focus-visible, .meta-klein a:focus-visible { outline: 3px solid var(--kontrast); outline-offset: 2px; }
+.wirksam a > span:last-child { display: block; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+.autor-fuss { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.text .autor-fuss .knopf { text-decoration: none; }
+@media (max-width: 600px) { .filter-zeile { grid-template-columns: 1fr; gap: 4px; } .filter-name { padding: 0; } .text .wirksam { grid-template-columns: 1fr; } }
