@@ -367,3 +367,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .autor-fuss { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .text .autor-fuss .knopf { text-decoration: none; }
 @media (max-width: 600px) { .filter-zeile { grid-template-columns: 1fr; gap: 4px; } .filter-name { padding: 0; } .text .wirksam { grid-template-columns: 1fr; } }
+
+/* ---------- Einklappbare Abschnitte (Netzwerk) ---------- */
+.klapp > summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.klapp > summary::-webkit-details-marker { display: none; }
+.klapp > summary h2 { margin: 0; }
+.klapp > summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 8px 4px 0 0; border-right: 2px solid var(--akzent); border-bottom: 2px solid var(--akzent); transform: rotate(45deg); transition: transform .2s; }
+.klapp[open] > summary::after { transform: rotate(-135deg); margin-top: 13px; }
+.klapp[open] > summary { margin-bottom: 14px; }
+.klapp > summary:focus-visible { outline: 3px solid var(--akzent); outline-offset: 6px; border-radius: 8px; }
